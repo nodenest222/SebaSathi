@@ -1,0 +1,41 @@
+# SebaSathi — Customer Support & Digital Safety
+
+SebaSathi is a Bangladesh-focused customer-support website built as a Web Programming coursework project. It demonstrates account/session handling, support workflows, and safe cybersecurity examples through a practical service platform.
+
+## What is included
+
+- Public home, company, digital-safety, and contact pages.
+- Three support departments with service-request routing.
+- Customer dashboard with request status and support updates.
+- Admin tools for reviewing service requests and customer-visible progress notes.
+- Synthetic firewall, proxy, threat-lookup, and data-format examples. These do not control real systems or scan external targets.
+- MySQL schema, migrations, CSS/JavaScript assets, and project documentation.
+
+The 15 required Web Programming topics are mapped to project workflows in `docs/phase1_wireframe_and_database_design.md`.
+
+## Run locally with XAMPP
+
+1. Install XAMPP with PHP 8+ and MySQL/MariaDB.
+2. Copy this project folder into `C:\xampp\htdocs\SebaSathi`.
+3. Start Apache and MySQL, then import `database/schema.sql` with phpMyAdmin. The schema creates the local `sentrix_db` database.
+4. If your MySQL settings differ from XAMPP defaults, set `SEBASATHI_DB_HOST`, `SEBASATHI_DB_NAME`, `SEBASATHI_DB_USER`, and `SEBASATHI_DB_PASS` in the server environment.
+5. Open `http://localhost/SebaSathi/`, choose **Create an account**, and register your own account.
+
+To grant administrator access locally, run this from the project folder:
+
+```powershell
+C:\xampp\php\php.exe tools\promote-admin.php your-email@example.com
+```
+
+Sign out and back in after changing a user's role. VS Code Live Server serves static files only; use Apache or another PHP-capable web server for this project.
+
+Password recovery needs outgoing email configured for PHP and a valid `SEBASATHI_RESET_FROM` sender address. Reset tokens are single-use and expire after 60 minutes. Until mail is configured, the site cannot deliver reset links.
+
+## Data and service notes
+
+- Support requests are stored in the local database. Contact forms do not send email.
+- The hotline and office address are sample company details.
+- The security bulletin is a manually reviewed snapshot with links to official advisories, not a live threat feed.
+- Never enter passwords, one-time codes, private keys, or precise home addresses in a request.
+
+The XAMPP setup is for local development and classroom demonstration. Do not expose phpMyAdmin or the local database to the public internet.

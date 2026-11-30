@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule (^|/)\.(git|svn)(/|$) - [F,L,NC]
+<FilesMatch "(^\.|\.sql$|^README\.md$)">
+    Require all denied
+</FilesMatch>

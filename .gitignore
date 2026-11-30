@@ -1,0 +1,18 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Local runtime files and generated logs
+/storage/logs/
+/storage/uploads/*
+*.log
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
