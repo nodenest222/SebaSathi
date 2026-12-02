@@ -153,7 +153,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   user_id BIGINT UNSIGNED NULL,
   sender_name VARCHAR(120) NOT NULL,
   sender_email VARCHAR(190) NOT NULL,
-  department_key VARCHAR(80) NOT NULL DEFAULT 'cybersecurity',
+  department_key VARCHAR(80) NOT NULL DEFAULT 'account_login',
   subject VARCHAR(160) NOT NULL,
   message_body TEXT NOT NULL,
   message_status ENUM('new','reviewed','closed') NOT NULL DEFAULT 'new',
