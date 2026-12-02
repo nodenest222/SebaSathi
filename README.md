@@ -24,7 +24,7 @@ The 15 required Web Programming topics are mapped to project workflows in `docs/
 
 1. Install XAMPP with PHP 8+ and MySQL/MariaDB.
 2. Copy this project folder into `C:\xampp\htdocs\SebaSathi`.
-3. Start Apache and MySQL, then import `database/schema.sql` with phpMyAdmin. The schema creates the local `sentrix_db` database.
+3. Start Apache and MySQL, create/select the local `sentrix_db` database in phpMyAdmin, then import `database/schema.sql`.
 4. If your MySQL settings differ from XAMPP defaults, set `SEBASATHI_DB_HOST`, `SEBASATHI_DB_NAME`, `SEBASATHI_DB_USER`, and `SEBASATHI_DB_PASS` in the server environment.
 5. Open `http://localhost/SebaSathi/`, choose **Create an account**, and register your own account.
 
@@ -40,7 +40,7 @@ Password recovery needs outgoing email configured for PHP and a valid `SEBASATHI
 
 ## Hosting setup
 
-For a PHP-capable host, configure PHP 8+, MySQL/MariaDB, the database host/name/user/password as server environment variables, and a valid HTTPS site URL. Import `database/schema.sql` for a fresh database. For an existing database, apply only migrations that have not already run, in filename order; do not rerun migrations that add columns already present. Set `SEBASATHI_RESET_FROM` and configure outbound email so password reset links can be delivered. Keep database credentials in the hosting provider’s private environment settings; do not commit them to this repository.
+For a PHP-capable host, configure PHP 8+, MySQL/MariaDB, and HTTPS. The app accepts either explicit `SEBASATHI_DB_*` environment variables or a MySQL `DATABASE_URL`; database passwords stay in the host's private environment settings. Import `database/schema.sql` into the database created by the host. For an existing database, apply only migrations that have not already run, in filename order; do not rerun migrations that add columns already present. Set `SEBASATHI_RESET_FROM` and configure outbound email so password reset links can be delivered. Keep database credentials in the hosting provider’s private environment settings; do not commit them to this repository.
 
 ## Data and service notes
 
