@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/bootstrap.php';
 $pageTitle = 'Contact সেবাসাথী'; $activeNav = 'contact'; $errors = [];
 $supportDepartments = require __DIR__ . '/../config/support-departments.php';
-$values = ['name'=>'','email'=>'','department'=>'cybersecurity','subject'=>'','message'=>''];
+$values = ['name'=>'','email'=>'','department'=>'account_login','subject'=>'','message'=>''];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($values as $key => $_) { $values[$key] = is_string($_POST[$key] ?? null) ? trim($_POST[$key]) : ''; }
     if (!verify_csrf_request()) $errors[] = 'The form expired. Refresh the page and try again.';
