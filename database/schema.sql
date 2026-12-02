@@ -1,9 +1,6 @@
 -- SebaSathi Web Programming project database.
--- The sentrix_db identifier is retained for existing XAMPP installations and data.
--- Import this file into XAMPP/phpMyAdmin. All security sample data is synthetic.
-CREATE DATABASE IF NOT EXISTS sentrix_db
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE sentrix_db;
+-- Select sentrix_db when importing locally; managed hosts can import into their assigned database.
+-- All security sample data is synthetic.
 
 CREATE TABLE IF NOT EXISTS login_attempts (
   attempt_key CHAR(64) NOT NULL,
@@ -153,7 +150,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   user_id BIGINT UNSIGNED NULL,
   sender_name VARCHAR(120) NOT NULL,
   sender_email VARCHAR(190) NOT NULL,
-  department_key VARCHAR(80) NOT NULL DEFAULT 'cybersecurity',
+  department_key VARCHAR(80) NOT NULL DEFAULT 'account_login',
   subject VARCHAR(160) NOT NULL,
   message_body TEXT NOT NULL,
   message_status ENUM('new','reviewed','closed') NOT NULL DEFAULT 'new',

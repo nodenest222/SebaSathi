@@ -5,19 +5,26 @@ SebaSathi is a Bangladesh-focused customer-support website built as a Web Progra
 ## What is included
 
 - Public home, company, digital-safety, and contact pages.
-- Three support departments with service-request routing.
-- Customer dashboard with request status and support updates.
-- Admin tools for reviewing service requests and customer-visible progress notes.
+- Three focused support departments: Account & Login, Learning Progress & Course, and Website & Technical Support.
+- Customer dashboard with separate request tracking, progress updates, and request reopening when an issue remains unresolved.
+- Admin tools for reviewing routed requests and adding customer-visible progress notes.
 - Synthetic firewall, proxy, threat-lookup, and data-format examples. These do not control real systems or scan external targets.
 - MySQL schema, migrations, CSS/JavaScript assets, and project documentation.
 
 The 15 required Web Programming topics are mapped to project workflows in `docs/phase1_wireframe_and_database_design.md`.
 
+## Current support behavior
+
+- Login is temporarily blocked for 3 minutes after two failed attempts for the same email and IP combination.
+- Customers can submit multiple requests and track each request separately from the dashboard.
+- The free course saves progress in the current browser. **Manage progress** lets a customer reset one completed lesson while keeping other completed lessons.
+- A customer can reopen a resolved support request if the problem is still happening.
+
 ## Run locally with XAMPP
 
 1. Install XAMPP with PHP 8+ and MySQL/MariaDB.
 2. Copy this project folder into `C:\xampp\htdocs\SebaSathi`.
-3. Start Apache and MySQL, then import `database/schema.sql` with phpMyAdmin. The schema creates the local `sentrix_db` database.
+3. Start Apache and MySQL, create/select the local `sentrix_db` database in phpMyAdmin, then import `database/schema.sql`.
 4. If your MySQL settings differ from XAMPP defaults, set `SEBASATHI_DB_HOST`, `SEBASATHI_DB_NAME`, `SEBASATHI_DB_USER`, and `SEBASATHI_DB_PASS` in the server environment.
 5. Open `http://localhost/SebaSathi/`, choose **Create an account**, and register your own account.
 
@@ -30,6 +37,10 @@ C:\xampp\php\php.exe tools\promote-admin.php your-email@example.com
 Sign out and back in after changing a user's role. VS Code Live Server serves static files only; use Apache or another PHP-capable web server for this project.
 
 Password recovery needs outgoing email configured for PHP and a valid `SEBASATHI_RESET_FROM` sender address. Reset tokens are single-use and expire after 60 minutes. Until mail is configured, the site cannot deliver reset links.
+
+## Hosting setup
+
+For the planned free GitHub-connected deployment, EthioDeploy supports PHP and managed MySQL. Connect this repository, add a MySQL database, then import `database/schema.sql` into that database. The app reads the injected `DATABASE_URL`; database passwords stay in the host's private environment settings. For existing databases, apply only migrations that have not already run, in filename order. Its free tier sleeps after 30 minutes without traffic and provides a free subdomain rather than a custom domain, so this setup suits a demo. Password-reset links need a working outbound mail service; configure `SEBASATHI_RESET_FROM` and mail delivery before relying on Forgot Password.
 
 ## Data and service notes
 

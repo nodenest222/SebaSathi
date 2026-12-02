@@ -8,8 +8,10 @@
     const lessons = Array.from(course.querySelectorAll('[data-course-lesson]'));
     const progress = course.querySelector('[data-course-progress]');
     const progressLabel = course.querySelector('[data-course-progress-label]');
-    const resetButton = course.querySelector('[data-course-reset]');
+    const manageButton = course.querySelector('[data-course-manage]');
+    const manageStatus = course.querySelector('[data-course-manage-status]');
     let completed = new Set();
+    let managing = false;
 
     try {
         const stored = JSON.parse(window.localStorage.getItem(storageKey) || '[]');
@@ -24,7 +26,8 @@
             lesson.classList.toggle('is-complete', isComplete);
             const button = lesson.querySelector('[data-lesson-toggle]');
             button.setAttribute('aria-pressed', String(isComplete));
-            button.textContent = isComplete ? 'Mark as not complete' : 'Mark lesson complete';
+            button.textContent = isComplete ? (managing ? 'Reset this lesson' : 'Completed') : 'Mark lesson complete';
+            button.disabled = isComplete && !managing;
         });
 
         const count = completed.size;
@@ -32,6 +35,11 @@
         progressLabel.textContent = count === lessons.length
             ? 'All 4 lessons complete — great work!'
             : `${count} of ${lessons.length} lessons complete`;
+        manageButton.setAttribute('aria-pressed', String(managing));
+        manageButton.textContent = managing ? 'Done managing' : 'Manage progress';
+        manageStatus.textContent = managing
+            ? 'Choose a completed lesson to reset it. Your other completed lessons will stay saved.'
+            : 'Your completed lessons stay saved. Manage progress to reset one lesson at a time.';
     };
 
     const save = () => {
@@ -46,15 +54,19 @@
     lessons.forEach((lesson) => {
         lesson.querySelector('[data-lesson-toggle]').addEventListener('click', () => {
             const id = lesson.dataset.courseLesson;
-            if (completed.has(id)) completed.delete(id);
-            else completed.add(id);
+            if (completed.has(id)) {
+                if (!managing) return;
+                completed.delete(id);
+            } else {
+                completed.add(id);
+            }
             save();
         });
     });
 
-    resetButton.addEventListener('click', () => {
-        completed.clear();
-        save();
+    manageButton.addEventListener('click', () => {
+        managing = !managing;
+        render();
     });
 
     render();

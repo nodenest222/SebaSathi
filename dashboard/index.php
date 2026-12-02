@@ -9,10 +9,10 @@ $stats = [
     'open' => (int) $db->query("SELECT COUNT(*) FROM demo_submissions WHERE user_id={$userId} AND review_status IN ('new','reviewed')")->fetchColumn(),
     'closed' => (int) $db->query("SELECT COUNT(*) FROM demo_submissions WHERE user_id={$userId} AND review_status='closed'")->fetchColumn(),
 ];
-$stmt = $db->prepare('SELECT submission_id,module_key,input_summary,issue_location,result_summary,review_status,created_at FROM demo_submissions WHERE user_id=? ORDER BY created_at DESC LIMIT 20');
+$stmt = $db->prepare('SELECT submission_id,module_key,input_summary,issue_location,result_summary,review_status,created_at FROM demo_submissions WHERE user_id=? ORDER BY created_at DESC');
 $stmt->execute([$userId]);
 $tickets = $stmt->fetchAll();
-$complaintStmt = $db->prepare('SELECT message_id,department_key,subject,message_status,created_at FROM contact_messages WHERE user_id=? ORDER BY created_at DESC LIMIT 20');
+$complaintStmt = $db->prepare('SELECT message_id,department_key,subject,message_status,created_at FROM contact_messages WHERE user_id=? ORDER BY created_at DESC');
 $complaintStmt->execute([$userId]);
 $complaints = $complaintStmt->fetchAll();
 $openComplaints = count(array_filter($complaints, static fn(array $complaint): bool => in_array($complaint['message_status'], ['new', 'reviewed'], true)));
@@ -20,7 +20,7 @@ $pageTitle = 'My support'; $activeNav = 'dashboard'; require __DIR__ . '/../incl
 ?>
 <section class="page-heading"><p class="eyebrow">সেবাসাথী · CUSTOMER SUPPORT</p><h1>My support dashboard</h1><p>Submit a service request and follow its progress here.</p></section>
 <section class="stat-grid"><article class="stat-card"><span>Open requests</span><b><?= $stats['open'] ?></b></article><article class="stat-card"><span>Resolved requests</span><b><?= $stats['closed'] ?></b></article><article class="stat-card"><span>Total requests</span><b><?= count($tickets) ?></b></article><article class="stat-card"><span>Open complaints</span><b><?= $openComplaints ?></b></article></section>
-<section class="section-block"><div class="section-title"><div><p class="eyebrow">YOUR REQUESTS</p><h2>Recent support tickets</h2></div><a class="button button-primary" href="<?= SecurityUtils::escape(app_url('dashboard/service-request.php')) ?>">Request a service</a></div>
+<section class="section-block"><div class="section-title"><div><p class="eyebrow">YOUR REQUESTS</p><h2>All support requests</h2></div><a class="button button-primary" href="<?= SecurityUtils::escape(app_url('dashboard/service-request.php')) ?>">Request a service</a></div>
 <div class="support-ticket-list">
 <?php foreach ($tickets as $ticket): $progress = support_ticket_progress((string)$ticket['review_status']); ?>
     <article class="support-ticket-card">
@@ -42,7 +42,7 @@ $pageTitle = 'My support'; $activeNav = 'dashboard'; require __DIR__ . '/../incl
 </div></section>
 <section class="section-block"><div class="section-title"><div><p class="eyebrow">COMPLAINT TRACKING</p><h2>Your complaints</h2></div><a class="button button-quiet" href="<?= SecurityUtils::escape(app_url('public/contact.php')) ?>">Submit a complaint</a></div>
 <div class="table-wrap"><table><thead><tr><th>Complaint</th><th>Department</th><th>Status</th><th>Submitted</th><th></th></tr></thead><tbody>
-<?php foreach ($complaints as $complaint): ?><tr><td><?= SecurityUtils::escape($complaint['subject']) ?></td><td><?= SecurityUtils::escape($supportDepartments[$complaint['department_key']]['name'] ?? 'General support') ?></td><td><?= SecurityUtils::escape(ucfirst((string)$complaint['message_status'])) ?></td><td><?= SecurityUtils::escape((string)$complaint['created_at']) ?></td><td><a class="text-link" href="<?= SecurityUtils::escape(app_url('dashboard/complaint.php?id='.(int)$complaint['message_id'])) ?>">Track complaint</a></td></tr><?php endforeach; ?>
+<?php foreach ($complaints as $complaint): ?><tr><td><?= SecurityUtils::escape($complaint['subject']) ?></td><td><?= SecurityUtils::escape(support_department_name($supportDepartments,(string)$complaint['department_key'])) ?></td><td><?= SecurityUtils::escape(ucfirst((string)$complaint['message_status'])) ?></td><td><?= SecurityUtils::escape((string)$complaint['created_at']) ?></td><td><a class="text-link" href="<?= SecurityUtils::escape(app_url('dashboard/complaint.php?id='.(int)$complaint['message_id'])) ?>">Track complaint</a></td></tr><?php endforeach; ?>
 <?php if (!$complaints): ?><tr><td colspan="5">No complaints submitted from this account yet.</td></tr><?php endif; ?>
 </tbody></table></div></section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

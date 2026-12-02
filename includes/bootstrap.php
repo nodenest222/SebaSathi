@@ -23,7 +23,7 @@ ini_set('session.use_strict_mode', '1');
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_set_cookie_params([
         'httponly' => true,
-        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https',
         'samesite' => 'Lax',
         'path' => '/',
         'domain' => '',
@@ -56,8 +56,8 @@ function require_login(): void
 {
     if (current_user() === null) {
         if (str_ends_with((string)($_SERVER['SCRIPT_NAME'] ?? ''), '/dashboard/service-request.php')) {
-            $department = $_GET['department'] ?? 'cybersecurity';
-            if (is_string($department) && in_array($department, ['cybersecurity', 'domain_network', 'firewall_web'], true)) {
+            $department = $_GET['department'] ?? 'account_login';
+            if (is_string($department) && in_array($department, ['account_login', 'learning_progress', 'website_technical'], true)) {
                 $_SESSION['return_after_login'] = app_url('dashboard/service-request.php?department=' . rawurlencode($department));
             }
         }
@@ -158,6 +158,27 @@ function support_ticket_details(array $submission): string
         return trim($matches[1]);
     }
     return $summary;
+}
+
+function support_ticket_priority(array $submission): string
+{
+    if (preg_match('/(?:^|; )Priority: (low|normal|urgent)(?:;|$)/i', (string)($submission['input_summary'] ?? ''), $matches)) {
+        return ucfirst(strtolower($matches[1]));
+    }
+    return 'Normal';
+}
+
+function support_department_name(array $departments, string $key): string
+{
+    if (isset($departments[$key]['name'])) {
+        return (string)$departments[$key]['name'];
+    }
+    return match ($key) {
+        'cybersecurity' => 'Account & Login Support',
+        'domain_network' => 'Website & Technical Support',
+        'firewall_web' => 'Website & Technical Support',
+        default => 'General support',
+    };
 }
 
 function support_ticket_progress(string $status): array

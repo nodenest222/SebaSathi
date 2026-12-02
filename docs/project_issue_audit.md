@@ -1,21 +1,28 @@
-# SebaSathi — Final Consistency and Verification Notes
+# SebaSathi — Current Project Notes
 
-## Current project behavior
+## Customer support flow
 
-- The home page uses a custom green/red cybersecurity shield and network illustration.
-- Company, Digital Safety, Contact, support-request, customer-dashboard, and admin pages use SebaSathi language and support-company framing.
-- The Digital Safety page gives the public practical prevention advice; it is not presented as a course or learning lab.
-- Each service request records the affected device/account/site/network label separately from the problem description.
-- Customer tickets show three status stages: request received, team reviewing, and resolved. Admins can add a customer-visible update note.
-- A ticket can only be viewed by its owner; admin updates still require the existing CSRF and role checks.
-- The security bulletin is a dated snapshot and links to official vendor notices.
+- Requests route to Account & Login Support, Learning Progress & Course Support, or Website & Technical Support.
+- Customers can submit multiple requests. Each request has its own ID, priority, status, and latest customer-visible update.
+- The dashboard shows all of the customer's requests. Customers can reopen a resolved request if the issue remains.
+- Admins see department, support area, priority, reviewer, problem details, and can update the request status and customer-visible note.
+- A request is visible only to its owner; admin changes keep the existing CSRF and role checks.
+- The quick assistant routes common account, progress, technical, and tracking questions.
+- Course progress stays in the browser. Customers can reset one completed lesson at a time while keeping other lessons complete.
 
-## Local setup notes
+## Account recovery and login
 
-- The project is designed for XAMPP with Apache, PHP, and MariaDB/MySQL.
-- Existing local database name `sentrix_db` is retained so local accounts and demo records stay available.
-- `database/migrations/003_add_support_issue_location.sql` adds the affected-area field to existing installations.
-- `database/migrations/004_update_sebasathi_site_settings.sql` updates only the original seeded sample values and leaves customized settings alone.
+- Two failed login attempts for the same email and IP trigger a three-minute block.
+- Password recovery uses single-use, time-limited tokens and requires outgoing email configuration.
+- Database password values are read from server environment variables; they are not stored in the repository.
+
+## Database and deployment
+
+- The app uses PHP 8+ with MySQL/MariaDB. Local XAMPP defaults remain supported.
+- For a new database, create/select the managed database and import `database/schema.sql`. For an existing database, apply only missing migrations, in filename order.
+- The app accepts an explicit database environment configuration or a managed MySQL `DATABASE_URL`. Keep production database credentials and mail settings in the hosting provider's private environment configuration.
+- Planned demo host: EthioDeploy Free, using GitHub push deploys and a managed MySQL addon. Its free service sleeps after 30 minutes idle and has no custom domain.
+- Deployment account access and outbound email configuration are still required before live use.
 
 ## Sample contact details
 
