@@ -16,7 +16,7 @@ return [
         'summary' => 'Resolve course access, lesson completion, progress, and reset questions.',
         'areas' => [
             'missing_progress' => ['curriculum_topic' => null, 'service' => 'Course progress is missing or incorrect', 'description' => 'Report completed lessons or progress that are not showing correctly.'],
-            'reset_progress' => ['curriculum_topic' => null, 'service' => 'Reset course progress', 'description' => 'Ask for help resetting a course or lesson progress. Tell us which course or section; reset requests may clear completed lessons.'],
+            'progress_adjustment' => ['curriculum_topic' => null, 'service' => 'Review or adjust one lesson’s progress', 'description' => 'Ask the team to review or correct a specific lesson without clearing your other completed lessons.'],
             'course_access' => ['curriculum_topic' => null, 'service' => 'Cannot open a course or lesson', 'description' => 'Report a course or lesson that is locked, unavailable, or not loading.'],
         ],
     ],
