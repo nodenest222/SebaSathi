@@ -8,24 +8,31 @@
     const dashboardUrl = assistant.dataset.dashboardUrl || '../auth/login.php';
     const replies = {
         account: {
-            text: 'Choose Cybersecurity & Incident Support, then select Session Handling. Never include your password or login code.',
-            department: 'cybersecurity',
-            label: 'Choose Cybersecurity & Incident Support'
+            text: 'Choose Account & Login Support, then select the closest sign-in or account recovery issue. Never include your password or one-time code.',
+            department: 'account_login',
+            supportArea: 'login_access',
+            label: 'Choose Account & Login Support'
         },
-        email: {
-            text: 'Choose Cybersecurity & Incident Support, then select Email Working Procedure to report a suspicious message.',
-            department: 'cybersecurity',
-            label: 'Choose Cybersecurity & Incident Support'
+        progress: {
+            text: 'Use the Reset progress button in the free course to clear your saved lesson completions. If the progress looks wrong, send a request to Learning Progress & Course Support.',
+            url: '../public/digital-safety.php#free-course',
+            label: 'Open course progress'
         },
-        website: {
-            text: 'Choose Domain & Network Support for DNS or connection questions, or Firewall & Web Application Support for a website application issue.',
-            department: 'domain_network',
-            label: 'Choose Domain & Network Support'
+        technical: {
+            text: 'Choose Website & Technical Support for broken pages, uploads, slow loading, or browser problems.',
+            department: 'website_technical',
+            supportArea: 'site_error',
+            label: 'Choose Website & Technical Support'
         },
         status: {
-            text: 'Sign in and open your dashboard to see request status and administrator review updates.',
-            department: null,
+            text: 'Sign in and open your dashboard to see each request, its current status, and the latest team update.',
+            url: dashboardUrl,
             label: 'Sign in to view my dashboard'
+        },
+        password: {
+            text: 'Use Forgot Password to request a one-time reset link. SebaSathi will show the same confirmation whether or not the email matches an account.',
+            url: '../auth/forgot-password.php',
+            label: 'Open Forgot Password'
         }
     };
 
@@ -39,15 +46,19 @@
 
             if (reply.department) {
                 const departmentRadio = document.querySelector(`input[name="department"][value="${reply.department}"]`);
+                const supportAreaSelect = document.querySelector('#support-area');
                 if (departmentRadio) {
                     departmentRadio.checked = true;
                     departmentRadio.dispatchEvent(new Event('change', { bubbles: true }));
+                    if (supportAreaSelect && reply.supportArea) supportAreaSelect.value = reply.supportArea;
                     action.href = '#request-form';
                 } else {
-                    action.href = `${requestUrl}?department=${encodeURIComponent(reply.department)}`;
+                    const params = new URLSearchParams({ department: reply.department });
+                    if (reply.supportArea) params.set('support_area', reply.supportArea);
+                    action.href = `${requestUrl}?${params.toString()}`;
                 }
             } else {
-                action.href = dashboardUrl;
+                action.href = reply.url || dashboardUrl;
             }
             action.hidden = false;
         });
