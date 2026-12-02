@@ -40,7 +40,7 @@ Password recovery needs outgoing email configured for PHP and a valid `SEBASATHI
 
 ## Hosting setup
 
-For a PHP-capable host, configure PHP 8+, MySQL/MariaDB, the database host/name/user/password as server environment variables, and a valid HTTPS site URL. Import `database/schema.sql`, then apply numbered migrations in order. Set `SEBASATHI_RESET_FROM` and configure outbound email so password reset links can be delivered. Keep database credentials in the hosting provider’s private environment settings; do not commit them to this repository.
+For a PHP-capable host, configure PHP 8+, MySQL/MariaDB, the database host/name/user/password as server environment variables, and a valid HTTPS site URL. Import `database/schema.sql` for a fresh database. For an existing database, apply only migrations that have not already run, in filename order; do not rerun migrations that add columns already present. Set `SEBASATHI_RESET_FROM` and configure outbound email so password reset links can be delivered. Keep database credentials in the hosting provider’s private environment settings; do not commit them to this repository.
 
 ## Data and service notes
 
