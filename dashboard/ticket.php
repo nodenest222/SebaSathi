@@ -47,6 +47,7 @@ require __DIR__ . '/../includes/header.php';
     <div class="ticket-detail-grid">
         <p><strong>Department / support area</strong><span><?= SecurityUtils::escape(support_department_label($ticket)) ?></span></p>
         <p><strong>Where it happened</strong><span><?= SecurityUtils::escape((string)($ticket['issue_location'] ?: 'Not provided')) ?></span></p>
+        <p><strong>Priority</strong><span><?= SecurityUtils::escape(support_ticket_priority($ticket)) ?></span></p>
         <p><strong>Problem reported</strong><span><?= SecurityUtils::escape(support_ticket_details($ticket)) ?></span></p>
         <p><strong>Submitted</strong><span><?= SecurityUtils::escape((string)$ticket['created_at']) ?></span></p>
     </div>
