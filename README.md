@@ -40,7 +40,7 @@ Password recovery needs outgoing email configured for PHP and a valid `SEBASATHI
 
 ## Hosting setup
 
-For the planned free GitHub-connected deployment, EthioDeploy supports PHP and managed MySQL. Connect this repository, add a MySQL database, then import `database/schema.sql` into that database. The app reads the injected `DATABASE_URL`; database passwords stay in the host's private environment settings. For existing databases, apply only migrations that have not already run, in filename order. Its free tier sleeps after 30 minutes without traffic and provides a free subdomain rather than a custom domain, so this setup suits a demo. Password-reset links need a working outbound mail service; configure `SEBASATHI_RESET_FROM` and mail delivery before relying on Forgot Password.
+For the free GitHub-connected deployment, EthioDeploy supports PHP and managed MySQL. On a **new empty MySQL database**, set the host migration folder to `database/migrations` and run the pending SQL files in path order; `000_initial_schema.sql` creates the baseline tables and the later files apply the follow-up changes. For local XAMPP, create/select `sentrix_db` and import `database/schema.sql`. The app reads the hosted `DATABASE_URL`; database passwords stay in the host's private environment settings and must never be committed. The free tier sleeps after 30 minutes without traffic and provides a free subdomain rather than a custom domain, so this setup suits a demo. Password-reset links need a working outbound mail service; configure `SEBASATHI_RESET_FROM` and mail delivery before relying on Forgot Password.
 
 ## Data and service notes
 
