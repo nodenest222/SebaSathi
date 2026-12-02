@@ -9,10 +9,10 @@ $stats = [
     'open' => (int) $db->query("SELECT COUNT(*) FROM demo_submissions WHERE user_id={$userId} AND review_status IN ('new','reviewed')")->fetchColumn(),
     'closed' => (int) $db->query("SELECT COUNT(*) FROM demo_submissions WHERE user_id={$userId} AND review_status='closed'")->fetchColumn(),
 ];
-$stmt = $db->prepare('SELECT submission_id,module_key,input_summary,issue_location,result_summary,review_status,created_at FROM demo_submissions WHERE user_id=? ORDER BY created_at DESC LIMIT 20');
+$stmt = $db->prepare('SELECT submission_id,module_key,input_summary,issue_location,result_summary,review_status,created_at FROM demo_submissions WHERE user_id=? ORDER BY created_at DESC');
 $stmt->execute([$userId]);
 $tickets = $stmt->fetchAll();
-$complaintStmt = $db->prepare('SELECT message_id,department_key,subject,message_status,created_at FROM contact_messages WHERE user_id=? ORDER BY created_at DESC LIMIT 20');
+$complaintStmt = $db->prepare('SELECT message_id,department_key,subject,message_status,created_at FROM contact_messages WHERE user_id=? ORDER BY created_at DESC');
 $complaintStmt->execute([$userId]);
 $complaints = $complaintStmt->fetchAll();
 $openComplaints = count(array_filter($complaints, static fn(array $complaint): bool => in_array($complaint['message_status'], ['new', 'reviewed'], true)));
@@ -20,7 +20,7 @@ $pageTitle = 'My support'; $activeNav = 'dashboard'; require __DIR__ . '/../incl
 ?>
 <section class="page-heading"><p class="eyebrow">সেবাসাথী · CUSTOMER SUPPORT</p><h1>My support dashboard</h1><p>Submit a service request and follow its progress here.</p></section>
 <section class="stat-grid"><article class="stat-card"><span>Open requests</span><b><?= $stats['open'] ?></b></article><article class="stat-card"><span>Resolved requests</span><b><?= $stats['closed'] ?></b></article><article class="stat-card"><span>Total requests</span><b><?= count($tickets) ?></b></article><article class="stat-card"><span>Open complaints</span><b><?= $openComplaints ?></b></article></section>
-<section class="section-block"><div class="section-title"><div><p class="eyebrow">YOUR REQUESTS</p><h2>Recent support tickets</h2></div><a class="button button-primary" href="<?= SecurityUtils::escape(app_url('dashboard/service-request.php')) ?>">Request a service</a></div>
+<section class="section-block"><div class="section-title"><div><p class="eyebrow">YOUR REQUESTS</p><h2>All support requests</h2></div><a class="button button-primary" href="<?= SecurityUtils::escape(app_url('dashboard/service-request.php')) ?>">Request a service</a></div>
 <div class="support-ticket-list">
 <?php foreach ($tickets as $ticket): $progress = support_ticket_progress((string)$ticket['review_status']); ?>
     <article class="support-ticket-card">
