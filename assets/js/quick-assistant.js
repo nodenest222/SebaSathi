@@ -14,9 +14,9 @@
             label: 'Choose Account & Login Support'
         },
         progress: {
-            text: 'Use the Reset progress button in the free course to clear your saved lesson completions. If the progress looks wrong, send a request to Learning Progress & Course Support.',
+            text: 'Manage your course progress by resetting one completed lesson at a time. Other lesson completions stay saved. If progress looks wrong, ask Learning Progress & Course Support to review a specific lesson.',
             url: '../public/digital-safety.php#free-course',
-            label: 'Open course progress'
+            label: 'Manage course progress'
         },
         technical: {
             text: 'Choose Website & Technical Support for broken pages, uploads, slow loading, or browser problems.',
