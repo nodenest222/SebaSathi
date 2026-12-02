@@ -168,6 +168,19 @@ function support_ticket_priority(array $submission): string
     return 'Normal';
 }
 
+function support_department_name(array $departments, string $key): string
+{
+    if (isset($departments[$key]['name'])) {
+        return (string)$departments[$key]['name'];
+    }
+    return match ($key) {
+        'cybersecurity' => 'Account & Login Support',
+        'domain_network' => 'Website & Technical Support',
+        'firewall_web' => 'Website & Technical Support',
+        default => 'General support',
+    };
+}
+
 function support_ticket_progress(string $status): array
 {
     return match ($status) {
