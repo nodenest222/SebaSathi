@@ -160,6 +160,14 @@ function support_ticket_details(array $submission): string
     return $summary;
 }
 
+function support_ticket_priority(array $submission): string
+{
+    if (preg_match('/(?:^|; )Priority: (low|normal|urgent)(?:;|$)/i', (string)($submission['input_summary'] ?? ''), $matches)) {
+        return ucfirst(strtolower($matches[1]));
+    }
+    return 'Normal';
+}
+
 function support_ticket_progress(string $status): array
 {
     return match ($status) {
