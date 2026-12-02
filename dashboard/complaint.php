@@ -16,7 +16,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="page-heading"><p class="eyebrow">সেবাসাথী · COMPLAINT TRACKING</p><h1><?= $complaint ? 'Complaint #'.(int)$complaint['message_id'] : 'Complaint not found' ?></h1></section>
 <?php if ($complaint): ?>
 <section class="panel">
-    <p><strong>Department:</strong> <?= SecurityUtils::escape($supportDepartments[$complaint['department_key']]['name'] ?? 'General support') ?></p>
+    <p><strong>Department:</strong> <?= SecurityUtils::escape(support_department_name($supportDepartments,(string)$complaint['department_key'])) ?></p>
     <p><strong>Status:</strong> <?= SecurityUtils::escape(ucfirst((string)$complaint['message_status'])) ?></p>
     <p><strong>Submitted:</strong> <?= SecurityUtils::escape((string)$complaint['created_at']) ?></p>
     <p><strong>Subject:</strong> <?= SecurityUtils::escape((string)$complaint['subject']) ?></p>
