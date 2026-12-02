@@ -24,7 +24,7 @@ require __DIR__ . '/../includes/header.php';
     <div class="course-progress-panel">
         <div><strong>Your learning progress</strong><span data-course-progress-label role="status" aria-live="polite">0 of 4 lessons complete</span></div>
         <progress max="4" value="0" data-course-progress aria-label="Course completion progress">0 of 4</progress>
-        <button type="button" class="course-reset" data-course-reset>Reset progress</button>
+        <div class="course-progress-management"><button type="button" class="course-reset" data-course-manage aria-pressed="false">Manage progress</button><span data-course-manage-status role="status" aria-live="polite">Your completed lessons stay saved. Manage progress to reset one lesson at a time.</span></div>
     </div>
     <div class="course-lesson-grid">
         <article class="course-lesson" data-course-lesson="messages"><span class="course-lesson-index">LESSON 01 · PHISHING</span><h3>Spot a suspicious message</h3><p>Check the full sender and domain, pause when a message creates urgency, and reach a company through its known official website. Never open an unexpected attachment to “verify” it.</p><button type="button" data-lesson-toggle aria-pressed="false">Mark lesson complete</button></article>
