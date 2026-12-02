@@ -40,7 +40,7 @@ Password recovery needs outgoing email configured for PHP and a valid `SEBASATHI
 
 ## Hosting setup
 
-For a PHP-capable host, configure PHP 8+, MySQL/MariaDB, and HTTPS. The app accepts either explicit `SEBASATHI_DB_*` environment variables or a MySQL `DATABASE_URL`; database passwords stay in the host's private environment settings. Import `database/schema.sql` into the database created by the host. For an existing database, apply only migrations that have not already run, in filename order; do not rerun migrations that add columns already present. Set `SEBASATHI_RESET_FROM` and configure outbound email so password reset links can be delivered. Keep database credentials in the hosting provider’s private environment settings; do not commit them to this repository.
+For the planned free GitHub-connected deployment, EthioDeploy supports PHP and managed MySQL. Connect this repository, add a MySQL database, then import `database/schema.sql` into that database. The app reads the injected `DATABASE_URL`; database passwords stay in the host's private environment settings. For existing databases, apply only migrations that have not already run, in filename order. Its free tier sleeps after 30 minutes without traffic and provides a free subdomain rather than a custom domain, so this setup suits a demo. Password-reset links need a working outbound mail service; configure `SEBASATHI_RESET_FROM` and mail delivery before relying on Forgot Password.
 
 ## Data and service notes
 
