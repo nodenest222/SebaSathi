@@ -13,7 +13,14 @@ SebaSathi is a Bangladesh-focused customer-support website built as a Web Progra
 
 The 15 required Web Programming topics are mapped to project workflows in `docs/phase1_wireframe_and_database_design.md`.
 
-## Current support behavior\n\n- Login is temporarily blocked for 3 minutes after two failed attempts for the same email and IP combination.\n- Customers can submit multiple requests and track each request separately from the dashboard.\n- The free course saves progress in the current browser. **Manage progress** lets a customer reset one completed lesson while keeping other completed lessons.\n- A customer can reopen a resolved support request if the problem is still happening.\n\n## Run locally with XAMPP
+## Current support behavior
+
+- Login is temporarily blocked for 3 minutes after two failed attempts for the same email and IP combination.
+- Customers can submit multiple requests and track each request separately from the dashboard.
+- The free course saves progress in the current browser. **Manage progress** lets a customer reset one completed lesson while keeping other completed lessons.
+- A customer can reopen a resolved support request if the problem is still happening.
+
+## Run locally with XAMPP
 
 1. Install XAMPP with PHP 8+ and MySQL/MariaDB.
 2. Copy this project folder into `C:\xampp\htdocs\SebaSathi`.
@@ -31,7 +38,11 @@ Sign out and back in after changing a user's role. VS Code Live Server serves st
 
 Password recovery needs outgoing email configured for PHP and a valid `SEBASATHI_RESET_FROM` sender address. Reset tokens are single-use and expire after 60 minutes. Until mail is configured, the site cannot deliver reset links.
 
-## Hosting setup\n\nFor a PHP-capable host, configure PHP 8+, MySQL/MariaDB, the database host/name/user/password as server environment variables, and a valid HTTPS site URL. Import `database/schema.sql`, then apply numbered migrations in order. Set `SEBASATHI_RESET_FROM` and configure outbound email so password reset links can be delivered. Keep database credentials in the hosting provider’s private environment settings; do not commit them to this repository.\n\n## Data and service notes
+## Hosting setup
+
+For a PHP-capable host, configure PHP 8+, MySQL/MariaDB, the database host/name/user/password as server environment variables, and a valid HTTPS site URL. Import `database/schema.sql`, then apply numbered migrations in order. Set `SEBASATHI_RESET_FROM` and configure outbound email so password reset links can be delivered. Keep database credentials in the hosting provider’s private environment settings; do not commit them to this repository.
+
+## Data and service notes
 
 - Support requests are stored in the local database. Contact forms do not send email.
 - The hotline and office address are sample company details.
