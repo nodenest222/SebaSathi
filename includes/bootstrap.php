@@ -56,8 +56,8 @@ function require_login(): void
 {
     if (current_user() === null) {
         if (str_ends_with((string)($_SERVER['SCRIPT_NAME'] ?? ''), '/dashboard/service-request.php')) {
-            $department = $_GET['department'] ?? 'cybersecurity';
-            if (is_string($department) && in_array($department, ['cybersecurity', 'domain_network', 'firewall_web'], true)) {
+            $department = $_GET['department'] ?? 'account_login';
+            if (is_string($department) && in_array($department, ['account_login', 'learning_progress', 'website_technical'], true)) {
                 $_SESSION['return_after_login'] = app_url('dashboard/service-request.php?department=' . rawurlencode($department));
             }
         }
