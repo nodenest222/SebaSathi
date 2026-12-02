@@ -19,8 +19,8 @@
 ## Database and deployment
 
 - The app uses PHP 8+ with MySQL/MariaDB. Local XAMPP defaults remain supported.
-- For a new database, import `database/schema.sql`. For an existing database, apply only missing migrations, in filename order.
-- Keep production database credentials and mail settings in the hosting provider's private environment configuration.
+- For a new database, create/select the managed database and import `database/schema.sql`. For an existing database, apply only missing migrations, in filename order.
+- The app accepts an explicit database environment configuration or a managed MySQL `DATABASE_URL`. Keep production database credentials and mail settings in the hosting provider's private environment configuration.
 - Live hosting provider and account access are not configured in the repository yet.
 
 ## Sample contact details
