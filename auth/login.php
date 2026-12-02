@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/../includes/header.php';
 ?>
-<section class="auth-layout"><div class="auth-story"><p class="eyebrow">WELCOME BACK</p><h1>Manage your<br><span>সেবাসাথী account.</span></h1><p>Sign in to review service requests, DNS results and reports.</p><div class="mini-fact"><span>AUTHENTICATION</span><b>PHP sessions · password hashing</b></div><div class="mini-fact"><span>PROJECT SCOPE</span><b>Local cybersecurity service platform</b></div></div><form class="form-card auth-card" method="post" action=""><?= csrf_input() ?><h2>Log in</h2><p class="muted">Use the account you created for this local project.</p>
+<section class="auth-layout"><div class="auth-story"><p class="eyebrow">WELCOME BACK</p><h1>Manage your<br><span>সেবাসাথী account.</span></h1><p>Sign in to review service requests, DNS results and reports.</p><div class="mini-fact"><span>AUTHENTICATION</span><b>PHP sessions · password hashing</b></div><div class="mini-fact"><span>PROJECT SCOPE</span><b>Customer support platform</b></div></div><form class="form-card auth-card" method="post" action=""><?= csrf_input() ?><h2>Log in</h2><p class="muted">Use your SebaSathi account.</p>
 <?php if ($error): ?><div class="alert alert-error" role="alert"><?= SecurityUtils::escape($error) ?></div><?php endif; ?>
 <label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="username" maxlength="190" required value="<?= SecurityUtils::escape($_POST['email'] ?? '') ?>">
 <label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" maxlength="200" required>
