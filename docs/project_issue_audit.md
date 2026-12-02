@@ -21,7 +21,8 @@
 - The app uses PHP 8+ with MySQL/MariaDB. Local XAMPP defaults remain supported.
 - For a new database, create/select the managed database and import `database/schema.sql`. For an existing database, apply only missing migrations, in filename order.
 - The app accepts an explicit database environment configuration or a managed MySQL `DATABASE_URL`. Keep production database credentials and mail settings in the hosting provider's private environment configuration.
-- Live hosting provider and account access are not configured in the repository yet.
+- Planned demo host: EthioDeploy Free, using GitHub push deploys and a managed MySQL addon. Its free service sleeps after 30 minutes idle and has no custom domain.
+- Deployment account access and outbound email configuration are still required before live use.
 
 ## Sample contact details
 
