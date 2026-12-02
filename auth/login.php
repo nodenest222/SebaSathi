@@ -18,30 +18,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $rate->execute([$attemptKey]);
             $blockedUntil = $rate->fetchColumn();
             if ($blockedUntil && strtotime((string)$blockedUntil) > time()) {
-                $error = 'Too many attempts. Wait 15 minutes before trying again.';
+                $error = 'Too many attempts. Wait 3 minutes before trying again.';
             } else {
-            $account = User::findByEmail($email);
-            if (!$account || !password_verify($password, $account['password_hash']) || $account['account_status'] !== 'active') {
-                $saveAttempt = $db->prepare("INSERT INTO login_attempts(attempt_key,attempt_count,window_started_at) VALUES(?,1,NOW()) ON DUPLICATE KEY UPDATE attempt_count=CASE WHEN window_started_at < DATE_SUB(NOW(),INTERVAL 15 MINUTE) THEN 1 ELSE attempt_count+1 END, blocked_until=CASE WHEN window_started_at < DATE_SUB(NOW(),INTERVAL 15 MINUTE) THEN NULL WHEN attempt_count >= 4 THEN DATE_ADD(NOW(),INTERVAL 15 MINUTE) ELSE blocked_until END, window_started_at=CASE WHEN window_started_at < DATE_SUB(NOW(),INTERVAL 15 MINUTE) THEN NOW() ELSE window_started_at END");
-                $saveAttempt->execute([$attemptKey]);
-                $error = 'Email or password is incorrect.';
-            } else {
-                $clearAttempt = $db->prepare('DELETE FROM login_attempts WHERE attempt_key=?');
-                $clearAttempt->execute([$attemptKey]);
-                session_regenerate_id(true);
-                $_SESSION['user'] = [
-                    'user_id' => (int)$account['user_id'],
-                    'full_name' => $account['full_name'],
-                    'email' => $account['email'],
-                    'role' => $account['role'],
-                ];
-                $_SESSION['last_activity'] = time();
-                ActivityLog::record((int)$account['user_id'], 'login', 'A user signed in.');
-                set_flash('success', 'Welcome back, ' . $account['full_name'] . '.');
-                $next = $_SESSION['return_after_login'] ?? app_url('dashboard/index.php');
-                unset($_SESSION['return_after_login']);
-                header('Location: ' . $next); exit;
-            }
+                $account = User::findByEmail($email);
+                if (!$account || !password_verify($password, $account['password_hash']) || $account['account_status'] !== 'active') {
+                    $saveAttempt = $db->prepare("INSERT INTO login_attempts(attempt_key,attempt_count,window_started_at) VALUES(?,1,NOW()) ON DUPLICATE KEY UPDATE attempt_count=CASE WHEN blocked_until IS NOT NULL AND blocked_until<=NOW() THEN 1 WHEN window_started_at < DATE_SUB(NOW(),INTERVAL 3 MINUTE) THEN 1 ELSE attempt_count+1 END, blocked_until=CASE WHEN blocked_until IS NOT NULL AND blocked_until>NOW() THEN blocked_until WHEN blocked_until IS NOT NULL AND blocked_until<=NOW() THEN NULL WHEN window_started_at < DATE_SUB(NOW(),INTERVAL 3 MINUTE) THEN NULL WHEN attempt_count>=2 THEN DATE_ADD(NOW(),INTERVAL 3 MINUTE) ELSE NULL END, window_started_at=CASE WHEN (blocked_until IS NOT NULL AND blocked_until<=NOW()) OR window_started_at < DATE_SUB(NOW(),INTERVAL 3 MINUTE) THEN NOW() ELSE window_started_at END");
+                    $saveAttempt->execute([$attemptKey]);
+                    $error = 'Email or password is incorrect.';
+                } else {
+                    $clearAttempt = $db->prepare('DELETE FROM login_attempts WHERE attempt_key=?');
+                    $clearAttempt->execute([$attemptKey]);
+                    session_regenerate_id(true);
+                    $_SESSION['user'] = [
+                        'user_id' => (int)$account['user_id'],
+                        'full_name' => $account['full_name'],
+                        'email' => $account['email'],
+                        'role' => $account['role'],
+                    ];
+                    $_SESSION['last_activity'] = time();
+                    ActivityLog::record((int)$account['user_id'], 'login', 'A user signed in.');
+                    set_flash('success', 'Welcome back, ' . $account['full_name'] . '.');
+                    $next = $_SESSION['return_after_login'] ?? app_url('dashboard/index.php');
+                    unset($_SESSION['return_after_login']);
+                    header('Location: ' . $next); exit;
+                }
             }
         } catch (Throwable $e) {
             error_log('সেবাসাথী login failed: ' . $e->getMessage());
