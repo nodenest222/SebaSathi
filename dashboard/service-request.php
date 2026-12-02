@@ -121,14 +121,15 @@ require __DIR__.'/../includes/header.php';
 
         <section class="quick-assistant" data-quick-assistant data-request-url="<?= SecurityUtils::escape(app_url('dashboard/service-request.php')) ?>" data-dashboard-url="<?= SecurityUtils::escape(app_url('auth/login.php')) ?>" aria-labelledby="assistant-title">
             <div class="assistant-heading"><span class="assistant-mark" aria-hidden="true">স</span><div><h2 id="assistant-title">Quick help assistant</h2><p>Automated guide · no live agent</p></div></div>
-            <p class="assistant-intro">Choose a question for a quick answer. The assistant will not submit a request for you.</p>
+            <p class="assistant-intro">Choose a question for a quick answer. The assistant guides you to the right service or self-service page.</p>
             <div class="assistant-prompts" role="group" aria-label="Common questions">
-                <button type="button" data-intent="account">Login or account problem</button>
-                <button type="button" data-intent="email">Suspicious email</button>
-                <button type="button" data-intent="website">Website or network issue</button>
-                <button type="button" data-intent="status">Track a request</button>
+                <button type="button" data-intent="account">Login or account access</button>
+                <button type="button" data-intent="password">Forgot password</button>
+                <button type="button" data-intent="progress">Reset or missing course progress</button>
+                <button type="button" data-intent="technical">Website or technical problem</button>
+                <button type="button" data-intent="status">Track my requests</button>
             </div>
-            <p class="assistant-answer" data-assistant-answer role="status" aria-live="polite">Select a question and I will guide you to the right department.</p>
+            <p class="assistant-answer" data-assistant-answer role="status" aria-live="polite">Choose a question for the right support path or a quick self-service link.</p>
             <a class="assistant-action" data-assistant-action href="#request-form" hidden>Choose this department <span aria-hidden="true">→</span></a>
         </section>
     </aside>
