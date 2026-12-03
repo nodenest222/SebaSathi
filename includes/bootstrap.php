@@ -44,6 +44,11 @@ function app_url(string $path = ''): string
 {
     $base = app_base_path();
     $path = ltrim($path, '/');
+    // EthioDeploy serves this project from public/. Strip the repository's
+    // public/ prefix only at the hosted root; keep it for XAMPP subfolder URLs.
+    if ($base === '' && str_starts_with($path, 'public/')) {
+        $path = substr($path, strlen('public/'));
+    }
     return $base . ($path === '' ? '' : '/' . $path);
 }
 

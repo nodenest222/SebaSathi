@@ -119,7 +119,7 @@ require __DIR__.'/../includes/header.php';
             <p class="request-availability"><span aria-hidden="true"></span> Requests can be sent anytime; replies depend on team availability.</p>
         </section>
 
-        <section class="quick-assistant" data-quick-assistant data-request-url="<?= SecurityUtils::escape(app_url('dashboard/service-request.php')) ?>" data-dashboard-url="<?= SecurityUtils::escape(app_url('auth/login.php')) ?>" aria-labelledby="assistant-title">
+        <section class="quick-assistant" data-quick-assistant data-request-url="<?= SecurityUtils::escape(app_url('dashboard/service-request.php')) ?>" data-dashboard-url="<?= SecurityUtils::escape(app_url('auth/login.php')) ?>" data-course-url="<?= SecurityUtils::escape(app_url('public/digital-safety.php#free-course')) ?>" aria-labelledby="assistant-title">
             <div class="assistant-heading"><span class="assistant-mark" aria-hidden="true">স</span><div><h2 id="assistant-title">Quick help assistant</h2><p>Automated guide · no live agent</p></div></div>
             <p class="assistant-intro">Choose a question for a quick answer. The assistant guides you to the right service or self-service page.</p>
             <div class="assistant-prompts" role="group" aria-label="Common questions">
