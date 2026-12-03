@@ -15,7 +15,7 @@
         },
         progress: {
             text: 'Manage your course progress by resetting one completed lesson at a time. Other lesson completions stay saved. If progress looks wrong, ask Learning Progress & Course Support to review a specific lesson.',
-            url: '../public/digital-safety.php#free-course',
+            url: assistant.dataset.courseUrl || '../public/digital-safety.php#free-course',
             label: 'Manage course progress'
         },
         technical: {
