@@ -24,7 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!$account || !password_verify($password, $account['password_hash']) || $account['account_status'] !== 'active') {
                     $saveAttempt = $db->prepare("INSERT INTO login_attempts(attempt_key,attempt_count,window_started_at) VALUES(?,1,NOW()) ON DUPLICATE KEY UPDATE attempt_count=CASE WHEN blocked_until IS NOT NULL AND blocked_until<=NOW() THEN 1 WHEN window_started_at < DATE_SUB(NOW(),INTERVAL 3 MINUTE) THEN 1 ELSE attempt_count+1 END, blocked_until=CASE WHEN blocked_until IS NOT NULL AND blocked_until>NOW() THEN blocked_until WHEN blocked_until IS NOT NULL AND blocked_until<=NOW() THEN NULL WHEN window_started_at < DATE_SUB(NOW(),INTERVAL 3 MINUTE) THEN NULL WHEN attempt_count>=2 THEN DATE_ADD(NOW(),INTERVAL 3 MINUTE) ELSE NULL END, window_started_at=CASE WHEN (blocked_until IS NOT NULL AND blocked_until<=NOW()) OR window_started_at < DATE_SUB(NOW(),INTERVAL 3 MINUTE) THEN NOW() ELSE window_started_at END");
                     $saveAttempt->execute([$attemptKey]);
-                    $error = 'Email or password is incorrect.';
+                    $rate->execute([$attemptKey]);
+                    $blockedUntil = $rate->fetchColumn();
+                    $error = $blockedUntil && strtotime((string)$blockedUntil) > time()
+                        ? 'Too many attempts. Your account is temporarily blocked for 3 minutes.'
+                        : 'Email or password is incorrect.';
                 } else {
                     $clearAttempt = $db->prepare('DELETE FROM login_attempts WHERE attempt_key=?');
                     $clearAttempt->execute([$attemptKey]);

@@ -48,7 +48,7 @@ require __DIR__.'/../includes/header.php';
 <section class="request-heading">
     <p class="eyebrow">সেবাসাথী · SERVICE CENTER</p>
     <h1>Choose the right support team.</h1>
-    <p>Select one of the three departments, then choose the support area closest to your request.</p>
+    <p>Select one of the three departments, then choose the support area closest to your request. Submit each separate problem as its own request so you can track each solution independently from your dashboard.</p>
 </section>
 
 <?php if ($error): ?><div class="alert alert-error" role="alert"><?= SecurityUtils::escape($error) ?></div><?php endif; ?>

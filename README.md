@@ -16,17 +16,17 @@ The 15 required Web Programming topics are mapped to project workflows in `docs/
 ## Current support behavior
 
 - Login is temporarily blocked for 3 minutes after two failed attempts for the same email and IP combination.
-- Customers can submit multiple requests and track each request separately from the dashboard.
+- Customers can submit each problem as a separate request, then track every request, status, and latest team update from the dashboard.
 - The free course saves progress in the current browser. **Manage progress** lets a customer reset one completed lesson while keeping other completed lessons.
 - A customer can reopen a resolved support request if the problem is still happening.
 
 ## Run locally with XAMPP
 
 1. Install XAMPP with PHP 8+ and MySQL/MariaDB.
-2. Copy this project folder into `C:\xampp\htdocs\SebaSathi`.
+2. Copy the `project 01` folder into `C:\xampp\htdocs\project 01`.
 3. Start Apache and MySQL, create/select the local `sentrix_db` database in phpMyAdmin, then import `database/schema.sql`.
 4. If your MySQL settings differ from XAMPP defaults, set `SEBASATHI_DB_HOST`, `SEBASATHI_DB_NAME`, `SEBASATHI_DB_USER`, and `SEBASATHI_DB_PASS` in the server environment.
-5. Open `http://localhost/SebaSathi/`, choose **Create an account**, and register your own account.
+5. Open `http://localhost/project%2001/`, choose **Create an account**, and register your own account.
 
 To grant administrator access locally, run this from the project folder:
 
