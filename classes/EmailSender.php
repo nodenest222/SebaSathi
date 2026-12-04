@@ -5,6 +5,12 @@ final class EmailSender
 {
     public static function sendText(string $recipient, string $subject, string $body): bool
     {
+        $enabled = strtolower(trim((string)(getenv('SEBASATHI_MAIL_ENABLED') ?: 'false')));
+        if ($enabled !== 'true') {
+            error_log('সেবাসাথী email delivery is disabled.');
+            return false;
+        }
+
         $sender = getenv('SEBASATHI_RESET_FROM') ?: '';
         if (!filter_var($sender, FILTER_VALIDATE_EMAIL)) {
             error_log('সেবাসাথী email delivery is not configured with a valid SEBASATHI_RESET_FROM address.');
@@ -16,13 +22,8 @@ final class EmailSender
             return self::sendWithResend($apiKey, $sender, $recipient, $subject, $body);
         }
 
-        $headers = "From: SebaSathi Support <{$sender}>\r\nContent-Type: text/plain; charset=UTF-8";
-        if (!@mail($recipient, $subject, $body, $headers)) {
-            error_log('সেবাসাথী password reset email could not be delivered; configure Resend or the PHP mail transport.');
-            return false;
-        }
-
-        return true;
+        error_log('সেবাসাথী email delivery is enabled but SEBASATHI_RESEND_API_KEY is missing.');
+        return false;
     }
 
     private static function sendWithResend(string $apiKey, string $sender, string $recipient, string $subject, string $body): bool
