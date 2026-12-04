@@ -11,6 +11,7 @@ require_once __DIR__ . '/../classes/ActivityLog.php';
 require_once __DIR__ . '/../classes/SecurityAlert.php';
 require_once __DIR__ . '/../classes/Report.php';
 require_once __DIR__ . '/../classes/ContactMessage.php';
+require_once __DIR__ . '/../classes/EmailSender.php';
 
 date_default_timezone_set('Asia/Dhaka');
 header('X-Content-Type-Options: nosniff');

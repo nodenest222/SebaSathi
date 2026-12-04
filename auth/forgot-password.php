@@ -33,13 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $resetUrl = app_url('auth/reset-password.php?token=' . rawurlencode($token));
                     $subject = 'Reset your SebaSathi password';
                     $body = "A password reset was requested for your SebaSathi account.\n\nOpen this one-time link within 60 minutes:\n{$resetUrl}\n\nIf you did not request this, you can ignore this email.\n";
-                    $from = getenv('SEBASATHI_RESET_FROM') ?: 'no-reply@localhost';
-                    if (!filter_var($from, FILTER_VALIDATE_EMAIL)) $from = 'no-reply@localhost';
-                    $headers = "From: SebaSathi Support <{$from}>\r\nContent-Type: text/plain; charset=UTF-8";
-                    if (!@mail((string)$account['email'], $subject, $body, $headers)) {
-                        // Keep the hashed request record so the per-account hourly limit still applies.
-                        error_log('সেবাসাথী password reset email could not be delivered; check local mail configuration.');
-                    }
+                    // Keep the hashed request record so the per-account hourly limit still applies.
+                    EmailSender::sendText((string)$account['email'], $subject, $body);
                 }
             }
             $message = $genericMessage;
@@ -60,7 +55,7 @@ require __DIR__ . '/../includes/header.php';
         <?php if ($message): ?><div class="alert alert-success" role="status"><?= SecurityUtils::escape($message) ?></div><?php endif; ?>
         <label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" maxlength="190" required value="<?= SecurityUtils::escape($email) ?>">
         <button class="button button-primary button-full" type="submit">Send reset link <span aria-hidden="true">→</span></button>
-        <p class="field-help">The local XAMPP server needs outgoing email configured for reset links to arrive.</p>
+        <p class="field-help">Reset links are sent only when outgoing email is configured for this server.</p>
         <p class="auth-switch"><a href="<?= SecurityUtils::escape(app_url('auth/login.php')) ?>">Back to log in</a></p>
     </form>
 </section>
