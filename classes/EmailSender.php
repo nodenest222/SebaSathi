@@ -3,10 +3,20 @@ declare(strict_types=1);
 
 final class EmailSender
 {
-    public static function sendText(string $recipient, string $subject, string $body): bool
+    public static function isConfigured(): bool
     {
         $enabled = strtolower(trim((string)(getenv('SEBASATHI_MAIL_ENABLED') ?: 'false')));
-        if ($enabled !== 'true') {
+        $sender = getenv('SEBASATHI_RESET_FROM') ?: '';
+        $apiKey = trim((string)(getenv('SEBASATHI_RESEND_API_KEY') ?: ''));
+
+        return $enabled === 'true'
+            && filter_var($sender, FILTER_VALIDATE_EMAIL) !== false
+            && $apiKey !== '';
+    }
+
+    public static function sendText(string $recipient, string $subject, string $body): bool
+    {
+        if (strtolower(trim((string)(getenv('SEBASATHI_MAIL_ENABLED') ?: 'false'))) !== 'true') {
             error_log('সেবাসাথী email delivery is disabled.');
             return false;
         }
@@ -18,12 +28,12 @@ final class EmailSender
         }
 
         $apiKey = trim((string)(getenv('SEBASATHI_RESEND_API_KEY') ?: ''));
-        if ($apiKey !== '') {
-            return self::sendWithResend($apiKey, $sender, $recipient, $subject, $body);
+        if ($apiKey === '') {
+            error_log('সেবাসাথী email delivery is enabled but SEBASATHI_RESEND_API_KEY is missing.');
+            return false;
         }
 
-        error_log('সেবাসাথী email delivery is enabled but SEBASATHI_RESEND_API_KEY is missing.');
-        return false;
+        return self::sendWithResend($apiKey, $sender, $recipient, $subject, $body);
     }
 
     private static function sendWithResend(string $apiKey, string $sender, string $recipient, string $subject, string $body): bool

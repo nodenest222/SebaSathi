@@ -24,6 +24,17 @@
             supportArea: 'site_error',
             label: 'Choose Website & Technical Support'
         },
+        email: {
+            text: 'Do not click links, open attachments, reply, or share a password or code. Verify the message through the organization’s official website or phone number. If you interacted with it, secure the affected account from a trusted device and report the message.',
+            url: assistant.dataset.contactUrl || 'contact.php',
+            label: 'Report this message'
+        },
+        website: {
+            text: 'For a broken page, failed upload, slow loading, or browser issue, choose Website & Technical Support and describe the affected page and device. Do not include passwords or private keys.',
+            department: 'website_technical',
+            supportArea: 'site_error',
+            label: 'Choose Website & Technical Support'
+        },
         status: {
             text: 'Sign in and open your dashboard to see each request, its current status, and the latest team update.',
             url: dashboardUrl,

@@ -15,14 +15,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email, 'UTF-8') > 190) {
         $error = 'Enter a valid email address.';
     } else {
-        $genericMessage = 'If an active account matches that address, a password reset link will be sent. Check your inbox and spam folder.';
+        $genericMessage = 'If an active account matches that address, a reset link will be sent only when outgoing email is configured for this server.';
         try {
             $db = Database::getInstance()->connection();
             $lookup = $db->prepare("SELECT user_id, email FROM users WHERE email=? AND account_status='active' LIMIT 1");
             $lookup->execute([$email]);
             $account = $lookup->fetch();
 
-            if ($account) {
+            if ($account && EmailSender::isConfigured()) {
                 $recent = $db->prepare('SELECT COUNT(*) FROM password_reset_tokens WHERE user_id=? AND created_at >= DATE_SUB(NOW(), INTERVAL 1 HOUR)');
                 $recent->execute([(int)$account['user_id']]);
                 if ((int)$recent->fetchColumn() < 3) {
@@ -55,7 +55,7 @@ require __DIR__ . '/../includes/header.php';
         <?php if ($message): ?><div class="alert alert-success" role="status"><?= SecurityUtils::escape($message) ?></div><?php endif; ?>
         <label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" maxlength="190" required value="<?= SecurityUtils::escape($email) ?>">
         <button class="button button-primary button-full" type="submit">Send reset link <span aria-hidden="true">→</span></button>
-        <p class="field-help">Reset links are sent only when outgoing email is configured for this server.</p>
+        <p class="field-help"><?= EmailSender::isConfigured() ? 'Reset links are sent only when the server is configured with a verified sender.' : 'Password reset email is off for this demo server. No reset email will be sent.' ?></p>
         <p class="auth-switch"><a href="<?= SecurityUtils::escape(app_url('auth/login.php')) ?>">Back to log in</a></p>
     </form>
 </section>

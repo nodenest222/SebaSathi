@@ -22,7 +22,7 @@ The 15 required Web Programming topics are mapped to project workflows in `docs/
 
 ## Run locally with XAMPP
 
-1. Install XAMPP with PHP 8+ and MySQL/MariaDB.
+1. Install XAMPP with PHP 8.2+ and the `mbstring`, `PDO`, `pdo_mysql`, and `openssl` extensions.
 2. Copy the `project 01` folder into `C:\xampp\htdocs\project 01`.
 3. Start Apache and MySQL, create/select the local `sentrix_db` database in phpMyAdmin, then import `database/schema.sql`.
 4. If your MySQL settings differ from XAMPP defaults, set `SEBASATHI_DB_HOST`, `SEBASATHI_DB_NAME`, `SEBASATHI_DB_USER`, and `SEBASATHI_DB_PASS` in the server environment.
@@ -36,16 +36,16 @@ C:\xampp\php\php.exe tools\promote-admin.php your-email@example.com
 
 Sign out and back in after changing a user's role. VS Code Live Server serves static files only; use Apache or another PHP-capable web server for this project.
 
-Password-reset email is disabled by default. To enable it, set `SEBASATHI_MAIL_ENABLED=true`, a verified-domain sender in `SEBASATHI_RESET_FROM`, and `SEBASATHI_RESEND_API_KEY` in the host's private environment settings. Keep all three values there, never in GitHub. The app sends through Resend only; it never falls back to an unverified PHP `mail()` sender. Reset tokens are single-use and expire after 60 minutes. Until these settings are configured, the password-recovery form displays a generic confirmation but no email is sent.
+Password-reset email is disabled by default. When it is disabled or missing configuration, the recovery form says so and no unusable reset token is stored. To enable delivery, set `SEBASATHI_MAIL_ENABLED=true`, a verified-domain sender in `SEBASATHI_RESET_FROM`, and `SEBASATHI_RESEND_API_KEY` in the host's private environment settings. Keep all three values there, never in GitHub. The app sends through Resend only; it never falls back to an unverified PHP `mail()` sender. Reset tokens are single-use and expire after 60 minutes.
 
 ## Hosting setup
 
-For the free GitHub-connected deployment, EthioDeploy supports PHP and managed MySQL. On a **new empty MySQL database**, set the host migration folder to `database/migrations` and run the pending SQL files in path order; `000_initial_schema.sql` creates the baseline tables and the later files apply the follow-up changes. For local XAMPP, create/select `sentrix_db` and import `database/schema.sql`. The EthioDeploy PHP service uses `public/` as its web root; public route wrappers expose authentication, dashboard, admin, and learning handlers without placing application internals in that web root, and deployable styles/scripts are mirrored under `public/assets/`. The app reads the hosted `DATABASE_URL`; database passwords stay in the host's private environment settings and must never be committed. The free tier sleeps after 30 minutes without traffic and provides a free subdomain rather than a custom domain, so this setup suits a demo. Password-reset email stays disabled until a verified sender and the Resend API key are deliberately added to EthioDeploy's private environment.
+For the GitHub-connected deployment, EthioDeploy supports PHP and managed MySQL. On a **new empty MySQL database**, run the SQL files in `database/migrations` in filename order; `000_initial_schema.sql` creates the baseline tables and later files apply follow-up changes. For local XAMPP, create/select `sentrix_db` and import `database/schema.sql`. The EthioDeploy PHP service uses `public/` as its web root; public route wrappers expose authentication, dashboard, admin, API, and learning handlers without placing application internals in that web root. Deployable styles/scripts are mirrored under `public/assets/`. The app reads the hosted `DATABASE_URL`; database passwords stay in the host's private environment settings and must never be committed. Check current host plan limits in the provider dashboard. Password-reset email stays disabled until a verified sender and the Resend API key are deliberately added to EthioDeploy's private environment.
 
 ## Data and service notes
 
 - Support requests are stored in the local database. Contact forms do not send email.
-- The hotline and office address are sample company details.
+- Phone, email, and office contact details are not configured for this demo; contact messages are saved locally and are not emailed.
 - The security bulletin is a manually reviewed snapshot with links to official advisories, not a live threat feed.
 - Never enter passwords, one-time codes, private keys, or precise home addresses in a request.
 

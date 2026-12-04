@@ -1,0 +1,12 @@
+{
+  "name": "nodenest222/sebasathi",
+  "description": "SebaSathi customer support and digital safety coursework project",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "ext-mbstring": "*",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-openssl": "*"
+  }
+}

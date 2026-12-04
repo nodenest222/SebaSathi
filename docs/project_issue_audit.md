@@ -13,7 +13,7 @@
 ## Account recovery and login
 
 - Two failed login attempts for the same email and IP trigger a three-minute block.
-- Password recovery uses single-use, time-limited tokens and requires outgoing email configuration.
+- Password recovery uses single-use, time-limited tokens. When outgoing email is disabled or unconfigured, the form says so and no unusable token is stored.
 - Database password values are read from server environment variables; they are not stored in the repository.
 
 ## Database and deployment
@@ -21,9 +21,8 @@
 - The app uses PHP 8+ with MySQL/MariaDB. Local XAMPP defaults remain supported.
 - For a new database, create/select the managed database and import `database/schema.sql`. For an existing database, apply only missing migrations, in filename order.
 - The app accepts an explicit database environment configuration or a managed MySQL `DATABASE_URL`. Keep production database credentials and mail settings in the hosting provider's private environment configuration.
-- Planned demo host: EthioDeploy Free, using GitHub push deploys and a managed MySQL addon. Its free service sleeps after 30 minutes idle and has no custom domain.
-- Deployment account access and outbound email configuration are still required before live use.
+- The repository is configured for a GitHub-connected EthioDeploy build; confirm the linked project, deployed revision, and managed database setup in its dashboard before claiming the live site runs the latest code.
 
 ## Sample contact details
 
-The hotline and office address are sample details. `support@sebasathi.example` is a placeholder and does not send email. Replace these with verified company details before public use.
+Phone, email, and office contact details are not configured for this demo. Contact requests are saved in the local support queue; they are not emailed. Add verified company details before public use.

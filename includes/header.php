@@ -12,7 +12,7 @@ $activeNav = $activeNav ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="সেবাসাথী customer support and IT helpdesk services.">
     <title><?= SecurityUtils::escape($pageTitle) ?> · সেবাসাথী</title>
-    <link rel="stylesheet" href="<?= SecurityUtils::escape(app_url('assets/css/style.css?v=20261126-4')) ?>">
+    <link rel="stylesheet" href="<?= SecurityUtils::escape(app_url('assets/css/style.css?v=20261204-1')) ?>">
     <script defer src="<?= SecurityUtils::escape(app_url('assets/js/app.js')) ?>"></script>
 </head>
 <body>

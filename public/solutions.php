@@ -7,9 +7,9 @@ $securityAlerts = [
     [
         'date' => '18 NOV 2026',
         'tag' => 'WEB SERVER · PATCH',
-        'title' => 'NGINX fixes five serious server vulnerabilities',
-        'summary' => 'NGINX announced fixes for five vulnerabilities that could enable remote code execution in affected deployments. The upstream fixed releases are 1.31.9 (mainline) and 1.30.7 (stable).',
-        'action' => 'Check the installed NGINX version and update to a fixed release.',
+        'title' => 'NGINX releases fixes for multiple vulnerabilities',
+        'summary' => 'NGINX released mainline 1.31.9 and stable 1.30.7 on 18 November 2026. The upstream advisory lists multiple issues, including use-after-free, memory corruption, denial of service, buffer overflow, and validation flaws. Affected modules and versions vary by issue.',
+        'action' => 'Check the official advisory for affected modules and update to a fixed release.',
         'source' => 'Official NGINX security advisories',
         'url' => 'https://nginx.org/en/security_advisories.html',
     ],
@@ -89,7 +89,7 @@ require __DIR__ . '/../includes/header.php';
 </section>
 
 <section class="security-watch" aria-labelledby="security-watch-title">
-    <div class="security-watch-heading"><div><p class="eyebrow">সতর্কীকরণ · SECURITY BULLETIN · UPDATED 26 NOV 2026</p><h2 id="security-watch-title">Three recent international security alerts.</h2></div><p>Selected updates from official security notices. Check the source advisory for affected products and exact fixes.</p></div>
+    <div class="security-watch-heading"><div><p class="eyebrow">সতর্কীকরণ · SECURITY BULLETIN · REVIEWED 04 DEC 2026</p><h2 id="security-watch-title">Three recent international security alerts.</h2></div><p>Selected updates checked against official security notices on 4 December 2026. Check each advisory for affected products and exact fixes.</p></div>
     <div class="security-alert-grid">
         <?php foreach ($securityAlerts as $index => $alert): ?>
             <article class="security-alert-card">
