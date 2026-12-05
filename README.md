@@ -23,10 +23,10 @@ The 15 required Web Programming topics are mapped to project workflows in `docs/
 ## Run locally with XAMPP
 
 1. Install XAMPP with PHP 8.2+ and the `mbstring`, `PDO`, `pdo_mysql`, and `openssl` extensions.
-2. Copy the `project-01` folder into `C:\xampp\htdocs\project-01`.
+2. Use the single folder listed in [docs/PROJECT_LINKS.md](docs/PROJECT_LINKS.md) as both your VS Code workspace and XAMPP project.
 3. Start Apache and MySQL, create/select the local `sentrix_db` database in phpMyAdmin, then import `database/schema.sql`.
 4. If your MySQL settings differ from XAMPP defaults, set `SEBASATHI_DB_HOST`, `SEBASATHI_DB_NAME`, `SEBASATHI_DB_USER`, and `SEBASATHI_DB_PASS` in the server environment.
-5. Open `http://localhost/project-01/`, choose **Create an account**, and register your own account.
+5. Open the local XAMPP app URL in [docs/PROJECT_LINKS.md](docs/PROJECT_LINKS.md), choose **Create an account**, and register your own account.
 
 To grant administrator access locally, run this from the project folder:
 
