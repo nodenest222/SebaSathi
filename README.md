@@ -23,10 +23,10 @@ The 15 required Web Programming topics are mapped to project workflows in `docs/
 ## Run locally with XAMPP
 
 1. Install XAMPP with PHP 8.2+ and the `mbstring`, `PDO`, `pdo_mysql`, and `openssl` extensions.
-2. Copy the `project 01` folder into `C:\xampp\htdocs\project 01`.
+2. Copy the `project-01` folder into `C:\xampp\htdocs\project-01`.
 3. Start Apache and MySQL, create/select the local `sentrix_db` database in phpMyAdmin, then import `database/schema.sql`.
 4. If your MySQL settings differ from XAMPP defaults, set `SEBASATHI_DB_HOST`, `SEBASATHI_DB_NAME`, `SEBASATHI_DB_USER`, and `SEBASATHI_DB_PASS` in the server environment.
-5. Open `http://localhost/project%2001/`, choose **Create an account**, and register your own account.
+5. Open `http://localhost/project-01/`, choose **Create an account**, and register your own account.
 
 To grant administrator access locally, run this from the project folder:
 
@@ -38,9 +38,9 @@ Sign out and back in after changing a user's role. VS Code Live Server serves st
 
 Password-reset email is disabled by default. When it is disabled or missing configuration, the recovery form says so and no unusable reset token is stored. To enable delivery, set `SEBASATHI_MAIL_ENABLED=true`, a verified-domain sender in `SEBASATHI_RESET_FROM`, and `SEBASATHI_RESEND_API_KEY` in the host's private environment settings. Keep all three values there, never in GitHub. The app sends through Resend only; it never falls back to an unverified PHP `mail()` sender. Reset tokens are single-use and expire after 60 minutes.
 
-## Hosting setup
+## Hosting and deployment readiness
 
-For the GitHub-connected deployment, EthioDeploy supports PHP and managed MySQL. On a **new empty MySQL database**, run the SQL files in `database/migrations` in filename order; `000_initial_schema.sql` creates the baseline tables and later files apply follow-up changes. For local XAMPP, create/select `sentrix_db` and import `database/schema.sql`. The EthioDeploy PHP service uses `public/` as its web root; public route wrappers expose authentication, dashboard, admin, API, and learning handlers without placing application internals in that web root. Deployable styles/scripts are mirrored under `public/assets/`. The app reads the hosted `DATABASE_URL`; database passwords stay in the host's private environment settings and must never be committed. Check current host plan limits in the provider dashboard. Password-reset email stays disabled until a verified sender and the Resend API key are deliberately added to EthioDeploy's private environment.
+This repository contains PHP route wrappers under `public/`, a GitHub Actions workflow for PHP syntax and mirrored-asset checks, and support for MySQL credentials supplied at runtime. The workflow validates code; it does not by itself deploy the site. A public deployment is not confirmed by this repository alone. Before choosing a host, verify that it supports PHP 8.2+, MySQL/MariaDB, the `public/` web root (or an equivalent document-root setup), HTTPS, and private environment variables. Then create a managed database, apply `database/migrations` in filename order, configure `DATABASE_URL` or the `SEBASATHI_DB_*` variables privately, deploy the reviewed GitHub revision, and check the live routes and logs. Never commit local or hosted database passwords. Password-reset email remains disabled until a verified sender and mail-provider key are set in the host's private environment. For local XAMPP, create/select `sentrix_db` and import `database/schema.sql`.
 
 ## Data and service notes
 
